@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Staff Manager - ICI Heights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --maroon: #800000; --oxblood: #2b0000; --cream: #F5F5DC; --ink: #fff;
+  --muted: rgba(255, 255, 255, 0.72); --line: rgba(255, 255, 255, 0.2);
+  --serif: 'Libre Caslon Text', 'Times New Roman', serif;
+  --sans: 'Poppins', system-ui, sans-serif;
+  --pad: clamp(20px, 6vw, 96px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { background: var(--oxblood); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+.nav { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: min(1200px, calc(100% - 24px)); z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 14px 8px 10px; background: rgba(128, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.brand img { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
+.brand strong { display: block; font-family: var(--serif); font-size: 1.15rem; letter-spacing: 0.04em; line-height: 1.1; }
+.brand span { display: block; font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.links { display: flex; align-items: center; gap: 4px; list-style: none; padding: 0; }
+.links > li { position: relative; }
+.links a, .dd-btn { display: block; padding: 8px 16px; border-radius: 999px; border: 0; background: none; text-decoration: none; font: 500 0.9rem var(--sans); color: var(--muted); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.links a:hover, .dd-btn:hover, .dd.open > .dd-btn, .dd-btn.active { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.dd-btn::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.menu { position: absolute; top: calc(100% + 14px); right: 0; min-width: 230px; list-style: none; margin: 0; padding: 8px; background: rgba(43, 0, 0, 0.94); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 22px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.18s, transform 0.18s, visibility 0.18s; }
+.menu::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+.dd:hover > .menu, .dd:focus-within > .menu, .dd.open > .menu { opacity: 1; visibility: visible; transform: none; }
+.menu a { border-radius: 14px; padding: 10px 14px; font-size: 0.9rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px; border-radius: 999px; border: 0; background: var(--cream); color: #1a1a1a; font: 600 0.95rem var(--sans); text-decoration: none; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); transition: transform 0.2s, box-shadow 0.2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45); }
+footer { padding: 28px var(--pad); text-align: center; background: #1c0000; color: #b9b9b9; font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+@media (max-width: 760px) { .brand span { display: none; } }
+@media (max-width: 480px) { .links a, .dd-btn { padding: 8px 10px; font-size: 0.82rem; } .brand strong { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+<style>
+  body { background: linear-gradient(180deg, var(--maroon), var(--oxblood)) fixed; padding: 40px var(--pad) 80px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 8px; }
+  h2 { font-family: var(--serif); font-size: 1.4rem; margin: 40px 0 14px; }
+  .lead { color: var(--muted); max-width: 40em; }
+  .steps { margin: 20px 0 0; padding-left: 1.3em; color: var(--muted); display: grid; gap: 4px; }
+  .steps strong { color: #fff; }
+  form { display: grid; gap: 16px; margin-top: 8px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: rgba(0, 0, 0, 0.2); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  label { display: grid; gap: 6px; font-size: 0.88rem; font-weight: 500; color: var(--muted); }
+  input, select, textarea { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.08); color: #fff; font: 400 1rem var(--sans); }
+  input[type=file] { padding: 9px 12px; }
+  select option { color: #000; }
+  textarea { min-height: 260px; resize: vertical; line-height: 1.7; }
+  .hint { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .ghost { background: none; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: none; }
+  .status { font-size: 0.9rem; color: var(--cream); min-height: 1.4em; }
+  .list { list-style: none; padding: 0; }
+  .list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .list .t { font-weight: 600; }
+  .list .m { font-size: 0.82rem; color: var(--muted); }
+  .list button { padding: 6px 16px; font-size: 0.85rem; }
+  .publish { margin-top: 40px; padding: 24px; border-radius: 16px; border: 1px solid var(--cream); }
+  .publish p { color: var(--muted); margin: 8px 0 16px; }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Staff Manager</h1>
+  <p class="lead">Add the editorial board by school year. Nothing goes live until you download the updated file and upload it to your website.</p>
+  <ol class="steps">
+    <li>Pick a <strong>school year</strong> (or add a new one), then add members. Anyone whose position is <strong>Adviser</strong> or <strong>Editor-in-Chief</strong> is shown big at the top automatically. Other heads follow in the order you set. To add a department member, choose their head in <strong>Belongs to</strong>.</li>
+    <li>Press <strong>Download staff.js</strong>.</li>
+    <li>Upload that file to your website, replacing the old <strong>staff.js</strong>. Upload new photos to the <strong>images</strong> folder.</li>
+  </ol>
+
+  <h2>School year</h2>
+  <div class="actions">
+    <select id="year" style="max-width: 240px"></select>
+    <button class="btn ghost" type="button" id="newYear">Add new year</button>
+    <button class="btn ghost" type="button" id="delYear">Delete this year</button>
+  </div>
+
+  <h2 id="formTitle">Add a person</h2>
+  <form id="f">
+    <div class="two">
+      <label>Full name<input id="name" required maxlength="80"></label>
+      <label>Position<input id="role" list="roles" maxlength="80" placeholder="Editor-in-Chief, or Writer for a member">
+        <datalist id="roles"><option value="Editor-in-Chief"><option value="Associate Editor"><option value="Managing Editor"><option value="News Editor"><option value="Features Editor"><option value="Literary Editor"><option value="Sports Editor"><option value="Photojournalist"><option value="Layout Artist"><option value="Cartoonist"><option value="Staff Writer"><option value="Adviser"></datalist>
+      </label>
+    </div>
+    <label>Belongs to<select id="head"></select><span class="hint">Leave on the first option for heads and executives. To list someone as a member of a department, choose their head here.</span></label>
+    <label>Photo (optional)<input id="image" type="file" accept="image/*"><span class="hint" id="imgHint">A square photo looks best. Upload the same photo into the images folder.</span></label>
+    <div class="actions">
+      <button class="btn" type="submit" id="saveBtn">Add member</button>
+      <button class="btn ghost" type="button" id="cancel" hidden>Cancel edit</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+  </form>
+
+  <h2>People this year</h2>
+  <ul class="list" id="list"></ul>
+
+  <div class="publish">
+    <strong>Ready to publish?</strong>
+    <p id="dirtyMsg">No changes yet.</p>
+    <button class="btn" type="button" id="download">Download staff.js</button>
+  </div>
+</div>
+
+<script src="staff.js"></script>
+<script>
+  var data = JSON.parse(JSON.stringify(window.STAFF || []));
+  var cur = '', editing = -1, dirty = false;
+  var $ = function (i) { return document.getElementById(i); };
+  function sorted() { return data.slice().sort(function (a, b) { return b.year.localeCompare(a.year); }); }
+  function yobj() { return data.find(function (y) { return y.year === cur; }); }
+  function setDirty() { dirty = true; $('dirtyMsg').textContent = 'You have changes that are not published yet. Download the file and upload it to your website.'; }
+  function opt(sel, v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); return o; }
+
+  function fillHeads(selected, exclude) {
+    var sel = $('head'); sel.textContent = '';
+    opt(sel, '', 'No one (this person is a head / executive)');
+    var y = yobj(); if (y) y.members.forEach(function (m) { if (!m.head && m.name !== exclude) opt(sel, m.name, m.name); });
+    sel.value = selected || '';
+  }
+  function resetForm() {
+    $('f').reset(); editing = -1; fillHeads('', '');
+    $('formTitle').textContent = 'Add a person'; $('saveBtn').textContent = 'Add'; $('cancel').hidden = true;
+    $('imgHint').textContent = 'A square photo looks best. Upload the same photo into the images folder.';
+  }
+  function renderYears() {
+    var sel = $('year'); sel.textContent = '';
+    if (!data.length) { opt(sel, '', 'No years yet: add one'); cur = ''; return; }
+    if (!yobj()) cur = sorted()[0].year;
+    sorted().forEach(function (y) { opt(sel, y.year, y.year).selected = (y.year === cur); });
+  }
+  function sibling(arr, i, dir) {
+    var g = arr[i].head || '', j = i + dir;
+    while (j >= 0 && j < arr.length && (arr[j].head || '') !== g) j += dir;
+    return j >= 0 && j < arr.length ? j : -1;
+  }
+  function swap(arr, i, j) { var x = arr[i]; arr[i] = arr[j]; arr[j] = x; setDirty(); renderList(); }
+
+  function renderList() {
+    var ul = $('list'); ul.textContent = '';
+    var y = yobj();
+    if (!y || !y.members.length) { var e = document.createElement('li'); e.textContent = y ? 'No one yet for this year.' : 'Add a school year first.'; ul.appendChild(e); return; }
+    var arr = y.members, names = {}, order = [];
+    arr.forEach(function (m) { if (!m.head) names[m.name] = true; });
+    arr.forEach(function (m, i) {
+      if (m.head && names[m.head]) return;
+      order.push(i);
+      arr.forEach(function (k, j) { if (k.head && k.head === m.name && !m.head) order.push(j); });
+    });
+    order.forEach(function (i) {
+      var m = arr[i], li = document.createElement('li'), info = document.createElement('div');
+      if (m.head) li.style.paddingLeft = '28px';
+      var t = document.createElement('div'); t.className = 't'; t.textContent = m.name;
+      var s = document.createElement('div'); s.className = 'm'; s.textContent = (m.role || 'Member') + (m.head ? ' | under ' + m.head : '');
+      info.appendChild(t); info.appendChild(s);
+      var box = document.createElement('div'); box.className = 'actions';
+      function btn(label, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = label; b.onclick = fn; box.appendChild(b); }
+      var up = sibling(arr, i, -1), dn = sibling(arr, i, 1);
+      if (up >= 0) btn('Up', function () { swap(arr, i, up); });
+      if (dn >= 0) btn('Down', function () { swap(arr, i, dn); });
+      btn('Edit', function () {
+        editing = i; fillHeads(m.head || '', m.name);
+        $('name').value = m.name; $('role').value = m.role || ''; $('image').value = '';
+        $('imgHint').textContent = m.photo ? 'Current photo: ' + m.photo + '. Choose a file only to replace it.' : 'No photo yet.';
+        $('formTitle').textContent = 'Edit person'; $('saveBtn').textContent = 'Update'; $('cancel').hidden = false; $('status').textContent = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      btn('Delete', function () {
+        var kids = m.head ? [] : arr.filter(function (k) { return k.head === m.name; });
+        var q = kids.length ? 'Remove ' + m.name + ' and the ' + kids.length + ' member(s) under them?' : 'Remove ' + m.name + '?';
+        if (!confirm(q)) return;
+        y.members = arr.filter(function (k) { return k !== m && !(kids.length && k.head === m.name); });
+        resetForm(); setDirty(); renderList(); fillHeads('', '');
+      });
+      li.appendChild(info); li.appendChild(box); ul.appendChild(li);
+    });
+  }
+
+  $('year').onchange = function () { cur = this.value; resetForm(); renderList(); };
+  $('newYear').onclick = function () {
+    var v = (prompt('Enter the school year, for example 2026-2027') || '').trim();
+    if (!v) return;
+    if (data.some(function (y) { return y.year === v; })) { alert('That year already exists.'); return; }
+    data.push({ year: v, members: [] }); cur = v; setDirty(); renderYears(); resetForm(); renderList();
+  };
+  $('delYear').onclick = function () {
+    if (!cur || !confirm('Delete the whole school year ' + cur + ' and everyone in it?')) return;
+    data = data.filter(function (y) { return y.year !== cur; }); setDirty(); renderYears(); resetForm(); renderList();
+  };
+  $('cancel').onclick = resetForm;
+  $('f').onsubmit = function (e) {
+    e.preventDefault();
+    var y = yobj(); if (!y) { alert('Add a school year first.'); return; }
+    var file = $('image').files[0], old = editing >= 0 ? y.members[editing] : null;
+    var head = $('head').value, role = $('role').value.trim(), name = $('name').value.trim();
+    if (!head && !role) { alert('Please enter a position for heads and executives.'); return; }
+    if (old && !old.head && head && y.members.some(function (k) { return k.head === old.name; })) { alert('This person has members under them. Move or remove those members first.'); return; }
+    var m = { name: name, role: role, photo: file ? 'images/' + file.name : (old ? old.photo : '') };
+    if (head) m.head = head;
+    if (old) { if (!old.head && old.name !== name) y.members.forEach(function (k) { if (k.head === old.name) k.head = name; }); y.members[editing] = m; }
+    else y.members.push(m);
+    var msg = old ? 'Updated.' : 'Added.';
+    if (file) msg += ' Remember to upload "' + file.name + '" into the images folder.';
+    setDirty(); resetForm(); renderList(); $('status').textContent = msg;
+  };
+  $('download').onclick = function () {
+    var text = '// This file holds the staff list. Do not edit by hand: use admin-staff.html, then replace this file on your hosting.\nwindow.STAFF = ' + JSON.stringify(sorted(), null, 2) + ';\n';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/javascript' })); a.download = 'staff.js';
+    document.body.appendChild(a); a.click(); a.remove();
+    dirty = false; $('dirtyMsg').textContent = 'Downloaded. Now upload staff.js to your website, replacing the old one.';
+  };
+  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  renderYears(); resetForm(); renderList();
+  if (typeof window.STAFF === 'undefined') $('status').textContent = 'staff.js was not found next to this page. Put it in the same folder first, or your existing staff list will be lost.';
+</script>
+</body>
+</html>

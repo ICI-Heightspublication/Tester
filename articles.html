@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Articles - ICI Heights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --maroon: #550000; --oxblood: #2b0000; --cream: #F5F5DC; --ink: #fff;
+  --muted: rgba(255, 255, 255, 0.72); --line: rgba(255, 255, 255, 0.2);
+  --serif: 'Libre Caslon Text', 'Times New Roman', serif;
+  --sans: 'Poppins', system-ui, sans-serif;
+  --pad: clamp(20px, 6vw, 96px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { background: var(--oxblood); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+.nav { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: min(1200px, calc(100% - 24px)); z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 14px 8px 10px; background: rgba(128, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.brand img { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
+.brand strong { display: block; font-family: var(--serif); font-size: 1.15rem; letter-spacing: 0.04em; line-height: 1.1; }
+.brand span { display: block; font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.links { display: flex; align-items: center; gap: 4px; list-style: none; padding: 0; }
+.links > li { position: relative; }
+.links a, .dd-btn { display: block; padding: 8px 16px; border-radius: 999px; border: 0; background: none; text-decoration: none; font: 500 0.9rem var(--sans); color: var(--muted); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.links a:hover, .dd-btn:hover, .dd.open > .dd-btn, .dd-btn.active { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.dd-btn::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.menu { position: absolute; top: calc(100% + 14px); right: 0; min-width: 230px; list-style: none; margin: 0; padding: 8px; background: rgba(43, 0, 0, 0.94); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 22px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.18s, transform 0.18s, visibility 0.18s; }
+.menu::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+.dd:hover > .menu, .dd:focus-within > .menu, .dd.open > .menu { opacity: 1; visibility: visible; transform: none; }
+.menu a { border-radius: 14px; padding: 10px 14px; font-size: 0.9rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px; border-radius: 999px; border: 0; background: var(--cream); color: #1a1a1a; font: 600 0.95rem var(--sans); text-decoration: none; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); transition: transform 0.2s, box-shadow 0.2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45); }
+footer { padding: 28px var(--pad); text-align: center; background: #1c0000; color: #b9b9b9; font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+@media (max-width: 760px) { .brand span { display: none; } }
+@media (max-width: 480px) { .links a, .dd-btn { padding: 8px 10px; font-size: 0.82rem; } .brand strong { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+<style>
+  .top { position: relative; overflow: hidden; min-height: 56vh; display: flex; align-items: flex-end; padding: 140px var(--pad) 56px; background: linear-gradient(105deg, rgba(43, 0, 0, 0.92) 25%, rgba(128, 0, 0, 0.7) 100%), url("new-blgicppic 1.png") center / cover no-repeat; }
+  .top::before { content: ""; position: absolute; right: -6%; top: 50%; width: min(60vw, 700px); aspect-ratio: 1; transform: translateY(-50%); background: url("logo.png") center / contain no-repeat; opacity: 0.12; pointer-events: none; }
+  .top::after { content: ""; position: absolute; inset: auto 0 0 0; height: 22%; background: linear-gradient(180deg, transparent, var(--maroon)); pointer-events: none; }
+  .top .wrap { position: relative; z-index: 1; width: 100%; }
+  .top .sub { font-family: var(--serif); font-size: clamp(1.05rem, 2vw, 1.4rem); color: var(--muted); margin: -12px 0 28px; max-width: 30em; }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  .top h1 { font-family: var(--serif); font-size: clamp(3rem, 10vw, 6.5rem); line-height: 1; margin-bottom: 20px; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.5); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tabs a { padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); text-decoration: none; font-size: 0.9rem; font-weight: 500; color: var(--muted); transition: background 0.2s, color 0.2s; }
+  .tabs a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .tabs a[aria-current="true"] { background: var(--cream); border-color: var(--cream); color: #1a1a1a; }
+  .content { padding: clamp(24px, 4vw, 48px) var(--pad) clamp(72px, 10vw, 140px); background: linear-gradient(180deg, var(--maroon) 0%, var(--oxblood) 100%); min-height: 50vh; }
+  .item { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; padding: 28px 0; border-top: 1px solid var(--line); text-decoration: none; }
+  .item.noimg { grid-template-columns: 1fr; }
+  .item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+  .item h2 { font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.25; margin-bottom: 6px; }
+  .item:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+  .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+  .item p { font-family: var(--serif); color: var(--muted); line-height: 1.7; max-width: 40em; }
+  .empty { font-family: var(--serif); font-size: 1.15rem; color: var(--muted); padding: 24px 0; }
+  .article { max-width: 720px; margin: 0 auto; }
+  .article .back { display: inline-block; margin-bottom: 28px; color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+  .article .back:hover { color: #fff; }
+  .article h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 12px; }
+  .article .hero { width: 100%; border-radius: 12px; margin: 24px 0 8px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4); }
+  .article .text p { font-family: var(--serif); font-size: clamp(1.05rem, 1.7vw, 1.2rem); line-height: 1.9; color: rgba(255, 255, 255, 0.85); margin-top: 1.2em; }
+  @media (max-width: 640px) { .item { grid-template-columns: 1fr; gap: 14px; } }
+</style>
+<style>
+  /* Gold accents (added) */
+  :root { --gold: #D4AF37; --gold-soft: #E6C86E; }
+  .meta { color: var(--gold); }
+  .item { border-top-color: rgba(212, 175, 55, 0.35); }
+  .links a.active::before, .dd-btn.active::before { content: ""; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); transform: translateX(-50%); }
+  .links a.active, .dd-btn.active { color: var(--gold-soft); }
+  .menu a:hover { color: var(--gold-soft); }
+  footer { border-top-color: rgba(212, 175, 55, 0.45); }
+</style>
+<script>document.documentElement.className += ' motion-on';</script>
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html">
+    <img src="logo 3.png" alt="ICI Heights logo">
+    <div><strong>ICI HEIGHTS</strong><span>Official Student Publication of ICI-College</span></div>
+  </a>
+  <ul class="links">
+    <li><a href="index.html">Home</a></li>
+    <li class="dd">
+      <button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">About</button>
+      <ul class="menu">
+        <li><a href="index.html#about">Who we are</a></li>
+        <li><a href="vision.html">Vision, Mission &amp; Virtues</a></li>
+      </ul>
+    </li>
+    <li class="dd">
+      <button class="dd-btn active" type="button" aria-haspopup="true" aria-expanded="false">Articles</button>
+      <ul class="menu">
+        <li><a href="articles.html?section=news">News</a></li>
+        <li><a href="articles.html?section=features">Features</a></li>
+        <li><a href="articles.html?section=literary">Literary</a></li>
+        <li><a href="articles.html?section=sports">Sports</a></li>
+      </ul>
+    </li>
+    <li><a href="staff.html">Staff</a></li>
+  </ul>
+</nav>
+
+<header class="top"><div class="wrap">
+  <h1 id="heading">Articles</h1>
+  <p class="sub" id="sub">Stories from the ICI Heights staff and the student community.</p>
+  <div class="tabs" id="tabs"></div>
+</div></header>
+
+<main class="content"><div class="wrap" id="out"></div></main>
+
+<footer>© ICI Heights - The Official Student Publication of ICI-College of Arts and Technology</footer>
+
+<script src="articles.js"></script>
+<script>
+  var SECTIONS = { news: 'News', features: 'Features', literary: 'Literary', sports: 'Sports' };
+  var params = new URLSearchParams(location.search);
+  var id = params.get('id');
+  var section = params.get('section');
+  if (!SECTIONS[section]) section = 'all';
+  var all = (window.ARTICLES || []).slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
+  var out = document.getElementById('out');
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function fmt(d) { return new Date(d + 'T00:00:00').toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' }); }
+  function meta(a) { return SECTIONS[a.section] + ' | By ' + a.author + ' | ' + fmt(a.date); }
+
+  var article = id && all.find(function (a) { return a.id === id; });
+  if (article) {
+    document.title = article.title + ' - ICI Heights';
+    document.getElementById('heading').textContent = SECTIONS[article.section];
+    document.getElementById('tabs').style.display = 'none'; document.getElementById('sub').style.display = 'none';
+    var box = el('article', 'article');
+    var back = el('a', 'back', 'Back to ' + SECTIONS[article.section]); back.href = 'articles.html?section=' + article.section;
+    box.appendChild(back);
+    box.appendChild(el('h1', '', article.title));
+    box.appendChild(el('div', 'meta', meta(article)));
+    if (article.image) { var im = el('img', 'hero'); im.src = article.image; im.alt = article.title; box.appendChild(im); }
+    var text = el('div', 'text');
+    article.body.split(/\n\s*\n/).forEach(function (p) { text.appendChild(el('p', '', p.trim())); });
+    box.appendChild(text);
+    out.appendChild(box);
+  } else {
+    document.getElementById('heading').textContent = section === 'all' ? 'Articles' : SECTIONS[section];
+    var tabs = document.getElementById('tabs');
+    [['all', 'All']].concat(Object.keys(SECTIONS).map(function (k) { return [k, SECTIONS[k]]; })).forEach(function (t) {
+      var a = el('a', '', t[1]); a.href = t[0] === 'all' ? 'articles.html' : 'articles.html?section=' + t[0];
+      if (t[0] === section) a.setAttribute('aria-current', 'true');
+      tabs.appendChild(a);
+    });
+    var shown = all.filter(function (a) { return section === 'all' || a.section === section; });
+    if (typeof window.ARTICLES === 'undefined') out.appendChild(el('p', 'empty', 'The file articles.js was not found. Put it in the same folder as this page.'));
+    else if (!shown.length) out.appendChild(el('p', 'empty', 'No articles here yet. Please check back soon.'));
+    shown.forEach(function (a) {
+      var row = el('a', 'item' + (a.image ? '' : ' noimg')); row.href = 'articles.html?id=' + encodeURIComponent(a.id);
+      if (a.image) { var im = el('img'); im.src = a.image; im.alt = ''; im.loading = 'lazy'; row.appendChild(im); }
+      var info = el('div');
+      info.appendChild(el('h2', '', a.title));
+      info.appendChild(el('div', 'meta', meta(a)));
+      info.appendChild(el('p', '', a.summary));
+      row.appendChild(info); out.appendChild(row);
+    });
+  }
+
+  document.querySelectorAll('.dd-btn').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var dd = b.parentElement, open = !dd.classList.contains('open');
+      closeMenus();
+      if (open) { dd.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+  function closeMenus() { document.querySelectorAll('.dd.open').forEach(function (d) { d.classList.remove('open'); d.firstElementChild.setAttribute('aria-expanded', 'false'); }); }
+  document.addEventListener('click', closeMenus);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenus(); });
+</script>
+</body>
+</html>

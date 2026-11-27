@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision, Mission, and Virtues - ICI Heights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #550000;
+    --oxblood: #2b0000;
+    --cream: #F5F5DC;
+    --ink: #ffffff;
+    --muted: rgba(255, 255, 255, 0.72);
+    --serif: 'Libre Caslon Text', 'Times New Roman', serif;
+    --sans: 'Poppins', system-ui, sans-serif;
+    --pad: clamp(20px, 6vw, 96px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { background: var(--oxblood); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+  /* Glass navigation (same as homepage) */
+  .nav {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+    width: min(1200px, calc(100% - 24px)); z-index: 50;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 8px 14px 8px 10px;
+    background: rgba(128, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+  .brand img { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
+  .brand strong { display: block; font-family: var(--serif); font-size: 1.15rem; letter-spacing: 0.04em; line-height: 1.1; }
+  .brand span { display: block; font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .links { display: flex; align-items: center; gap: 4px; list-style: none; padding: 0; }
+  .links > li { position: relative; }
+  .links a, .dd-btn {
+    display: block; padding: 8px 16px; border-radius: 999px; border: 0; background: none;
+    text-decoration: none; font: 500 0.9rem var(--sans); color: var(--muted); cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .links a:hover, .dd-btn:hover, .dd.open > .dd-btn, .dd-btn.active { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .dd-btn::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .menu {
+    position: absolute; top: calc(100% + 14px); right: 0; min-width: 230px; list-style: none; margin: 0; padding: 8px;
+    background: rgba(43, 0, 0, 0.94); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 22px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+  }
+  .menu::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+  .dd:hover > .menu, .dd:focus-within > .menu, .dd.open > .menu { opacity: 1; visibility: visible; transform: none; }
+  .menu a { border-radius: 14px; padding: 10px 14px; font-size: 0.9rem; }
+  .menu a[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, 0.14); }
+
+  /* Group photo */
+  .photo {
+    position: relative; overflow: hidden;
+    padding: 110px var(--pad) 0;
+    background:
+      linear-gradient(105deg, rgba(43, 0, 0, 0.92) 25%, rgba(128, 0, 0, 0.7) 100%),
+      url("new-blgicppic 1.png") center / cover no-repeat;
+  }
+  .photo img {
+    display: block; width: min(1200px, 100%); height: auto; margin: 0 auto;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45));
+  }
+  .photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 18%; background: linear-gradient(180deg, transparent, var(--maroon)); pointer-events: none; }
+
+  /* Content */
+  .content { padding: clamp(56px, 8vw, 110px) var(--pad) clamp(72px, 10vw, 140px); background: linear-gradient(180deg, var(--maroon) 0%, var(--oxblood) 100%); }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; margin-bottom: clamp(40px, 6vw, 72px); }
+  h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 16px; }
+  p { font-family: var(--serif); font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.8; color: var(--muted); max-width: 36em; }
+
+  .row { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 3.2fr); gap: clamp(20px, 5vw, 72px); padding: clamp(32px, 5vw, 56px) 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+  .row h2 { margin: 0; }
+  .row p { max-width: 42em; }
+  .row ol { margin: 18px 0 0; padding-left: 1.5em; display: grid; gap: 16px; font-family: var(--serif); font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.8; color: var(--muted); max-width: 42em; }
+  .row li::marker { color: var(--cream); font-weight: 700; }
+  .row li strong { color: #fff; }
+  .row dl { display: grid; grid-template-columns: 1fr; gap: 32px; margin: 0; max-width: 42em; }
+  .row dt { font-family: var(--serif); font-weight: 700; font-size: 1.35rem; margin-bottom: 6px; }
+  .row dd { margin: 0; font-family: var(--serif); font-size: 1.05rem; line-height: 1.7; color: var(--muted); }
+
+  .back { margin-top: clamp(48px, 7vw, 88px); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 32px; border-radius: 999px; background: var(--cream); color: #1a1a1a; font-weight: 600; font-size: 0.95rem; text-decoration: none; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); transition: transform 0.2s, box-shadow 0.2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45); }
+
+  footer { padding: 28px var(--pad); text-align: center; background: #1c0000; color: #b9b9b9; font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+  @media (max-width: 760px) {
+    .brand span { display: none; }
+    .row { grid-template-columns: 1fr; gap: 14px; }
+  }
+  @media (max-width: 480px) { .links a, .dd-btn { padding: 8px 10px; font-size: 0.82rem; } .brand strong { display: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+<style>
+  /* Gold accents (added) */
+  :root { --gold: #D4AF37; --gold-soft: #E6C86E; }
+  .row { border-top-color: rgba(212, 175, 55, 0.45); }
+  .row li::marker { color: var(--gold); }
+  .links a.active::before, .dd-btn.active::before { content: ""; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); transform: translateX(-50%); }
+  .links a.active, .dd-btn.active { color: var(--gold-soft); }
+  .menu a:hover { color: var(--gold-soft); }
+  .menu a[aria-current="page"] { color: var(--gold-soft); }
+  footer { border-top-color: rgba(212, 175, 55, 0.45); }
+</style>
+<script>document.documentElement.className += ' motion-on';</script>
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html">
+    <img src="logo 3.png" alt="ICI Heights logo">
+    <div>
+      <strong>ICI HEIGHTS</strong>
+      <span>Official Student Publication of ICI-College</span>
+    </div>
+  </a>
+  <ul class="links">
+    <li><a href="index.html">Home</a></li>
+    <li class="dd">
+      <button class="dd-btn active" type="button" aria-haspopup="true" aria-expanded="false">About</button>
+      <ul class="menu">
+        <li><a href="index.html#about">Who we are</a></li>
+        <li><a href="vision.html" aria-current="page">Vision, Mission &amp; Virtues</a></li>
+      </ul>
+    </li>
+    <li class="dd">
+      <button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">Articles</button>
+      <ul class="menu">
+        <li><a href="articles.html?section=news">News</a></li>
+        <li><a href="articles.html?section=features">Features</a></li>
+        <li><a href="articles.html?section=literary">Literary</a></li>
+        <li><a href="articles.html?section=sports">Sports</a></li>
+      </ul>
+    </li>
+    <li><a href="staff.html">Staff</a></li>
+  </ul>
+</nav>
+
+<header class="photo">
+  <img src="High School Group in a White Studio 1.png" alt="The ICI Heights staff and members">
+</header>
+
+<main class="content">
+  <div class="wrap">
+    <h1>Vision, Mission, and Virtues</h1>
+
+    <!-- EDIT: change the text inside each <p>, list item, and virtue below -->
+    <section class="row">
+      <h2>Vision</h2>
+      <p>ICI Heights, the Official Student Publication of Immaculate Conception I-College of Arts and Technology (ICI-CAT), envisions itself as the “Bearer of Truth and Primary Defender of Student Rights”, leading to an informed and critically-thinking student community making them as “Agents of Truth”, thus transforming a responsible and collaborative society enjoying the fulfillment of life.</p>
+    </section>
+
+    <section class="row">
+      <h2>Mission</h2>
+      <div class="body">
+        <p>In able to attain the goals defined by the Vision, we at ICI Heights will:</p>
+        <ol>
+          <li><strong>DEVELOP AND IMPLEMENT PROGRAMS</strong> that will be provided and executed according to the needs of the official student publication and the student community, in order to become reliable provider of truthful information and beneficial data;</li>
+          <li><strong>ENGAGE AND HELD ACCOUNTABLE</strong> in dialogues, especially with the Student Council and student organizations for them to be checked and monitored in terms of their programs, allocation of funds, and emerging corruptions; including the Institution’s Administration; and</li>
+          <li><strong>UPHOLD AND DEFEND THE VIRTUES AND PRINCIPLES</strong> of ICI Heights, remaining faithful to our identity and mandate as campus journalist of the Institution.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2>Virtues</h2>
+      <dl>
+        <div><dt>Assertiveness</dt><dd>A journalist is neither aggressive nor submissive. He/she has the ability to decide without making anyone be subjected to unjust enrichment, and at the same time being confident and giving their utmost potential in every work.</dd></div>
+        <div><dt>Reliability</dt><dd>All information and articles are truthful and legitimate. Journalists shall be reliable at all times for they are Bearer of Truth. Being a stronghold and critic are also being guided by this virtue when exercising the mandate as Primary Defender Student Rights.</dd></div>
+        <div><dt>Creativity</dt><dd>This must be present in every staff for they are creators. Excellent outputs, competitive compositions, and quality designs are fruits of an individual who practiced and embraced this virtue.</dd></div>
+      </dl>
+    </section>
+
+    <div class="back"><a class="btn" href="index.html">Back to home</a></div>
+  </div>
+</main>
+
+<footer>© ICI Heights - The Official Student Publication of ICI-College of Arts and Technology</footer>
+
+<script>
+  document.querySelectorAll('.dd-btn').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var dd = b.parentElement, open = !dd.classList.contains('open');
+      document.querySelectorAll('.dd.open').forEach(function (d) { d.classList.remove('open'); d.firstElementChild.setAttribute('aria-expanded', 'false'); });
+      if (open) { dd.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+  function closeMenus() { document.querySelectorAll('.dd.open').forEach(function (d) { d.classList.remove('open'); d.firstElementChild.setAttribute('aria-expanded', 'false'); }); }
+  document.addEventListener('click', closeMenus);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenus(); });
+</script>
+</body>
+</html>

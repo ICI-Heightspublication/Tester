@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Article Manager - ICI Heights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --maroon: #800000; --oxblood: #2b0000; --cream: #F5F5DC; --ink: #fff;
+  --muted: rgba(255, 255, 255, 0.72); --line: rgba(255, 255, 255, 0.2);
+  --serif: 'Libre Caslon Text', 'Times New Roman', serif;
+  --sans: 'Poppins', system-ui, sans-serif;
+  --pad: clamp(20px, 6vw, 96px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { background: var(--oxblood); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+.nav { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: min(1200px, calc(100% - 24px)); z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 14px 8px 10px; background: rgba(128, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.brand img { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
+.brand strong { display: block; font-family: var(--serif); font-size: 1.15rem; letter-spacing: 0.04em; line-height: 1.1; }
+.brand span { display: block; font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.links { display: flex; align-items: center; gap: 4px; list-style: none; padding: 0; }
+.links > li { position: relative; }
+.links a, .dd-btn { display: block; padding: 8px 16px; border-radius: 999px; border: 0; background: none; text-decoration: none; font: 500 0.9rem var(--sans); color: var(--muted); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.links a:hover, .dd-btn:hover, .dd.open > .dd-btn, .dd-btn.active { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.dd-btn::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.menu { position: absolute; top: calc(100% + 14px); right: 0; min-width: 230px; list-style: none; margin: 0; padding: 8px; background: rgba(43, 0, 0, 0.94); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 22px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.18s, transform 0.18s, visibility 0.18s; }
+.menu::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+.dd:hover > .menu, .dd:focus-within > .menu, .dd.open > .menu { opacity: 1; visibility: visible; transform: none; }
+.menu a { border-radius: 14px; padding: 10px 14px; font-size: 0.9rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px; border-radius: 999px; border: 0; background: var(--cream); color: #1a1a1a; font: 600 0.95rem var(--sans); text-decoration: none; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); transition: transform 0.2s, box-shadow 0.2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45); }
+footer { padding: 28px var(--pad); text-align: center; background: #1c0000; color: #b9b9b9; font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+@media (max-width: 760px) { .brand span { display: none; } }
+@media (max-width: 480px) { .links a, .dd-btn { padding: 8px 10px; font-size: 0.82rem; } .brand strong { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+<style>
+  body { background: linear-gradient(180deg, var(--maroon), var(--oxblood)) fixed; padding: 40px var(--pad) 80px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 8px; }
+  h2 { font-family: var(--serif); font-size: 1.4rem; margin: 40px 0 14px; }
+  .lead { color: var(--muted); max-width: 40em; }
+  .steps { margin: 20px 0 0; padding-left: 1.3em; color: var(--muted); display: grid; gap: 4px; }
+  .steps strong { color: #fff; }
+  form { display: grid; gap: 16px; margin-top: 8px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: rgba(0, 0, 0, 0.2); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  label { display: grid; gap: 6px; font-size: 0.88rem; font-weight: 500; color: var(--muted); }
+  input, select, textarea { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.08); color: #fff; font: 400 1rem var(--sans); }
+  input[type=file] { padding: 9px 12px; }
+  select option { color: #000; }
+  textarea { min-height: 260px; resize: vertical; line-height: 1.7; }
+  .hint { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .ghost { background: none; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: none; }
+  .status { font-size: 0.9rem; color: var(--cream); min-height: 1.4em; }
+  .list { list-style: none; padding: 0; }
+  .list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .list .t { font-weight: 600; }
+  .list .m { font-size: 0.82rem; color: var(--muted); }
+  .list button { padding: 6px 16px; font-size: 0.85rem; }
+  .publish { margin-top: 40px; padding: 24px; border-radius: 16px; border: 1px solid var(--cream); }
+  .publish p { color: var(--muted); margin: 8px 0 16px; }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Article Manager</h1>
+  <p class="lead">Write, edit, or delete articles here. Nothing goes live until you download the updated file and upload it to your website.</p>
+  <ol class="steps">
+    <li><strong>Add or edit</strong> your articles below.</li>
+    <li>Press <strong>Download articles.js</strong>.</li>
+    <li>Upload that file to your website, replacing the old <strong>articles.js</strong>. Upload any new photos to the <strong>images</strong> folder.</li>
+  </ol>
+
+  <h2 id="formTitle">Add an article</h2>
+  <form id="f">
+    <label>Title<input id="title" required maxlength="140"></label>
+    <div class="two">
+      <label>Section
+        <select id="section" required>
+          <option value="news">News</option><option value="features">Features</option>
+          <option value="literary">Literary</option><option value="sports">Sports</option>
+        </select>
+      </label>
+      <label>Author<input id="author" required></label>
+    </div>
+    <div class="two">
+      <label>Date<input id="date" type="date" required></label>
+      <label>Photo (optional)<input id="image" type="file" accept="image/*"><span class="hint" id="imgHint">Upload this same photo into the images folder.</span></label>
+    </div>
+    <label>Short summary (optional)<input id="summary" maxlength="200"><span class="hint">Shown in the article list. Leave blank to use the first sentences.</span></label>
+    <label>Article<textarea id="body" required></textarea><span class="hint">Leave a blank line between paragraphs.</span></label>
+    <div class="actions">
+      <button class="btn" type="submit" id="saveBtn">Save article</button>
+      <button class="btn ghost" type="button" id="cancel" hidden>Cancel edit</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+  </form>
+
+  <h2>Your articles</h2>
+  <ul class="list" id="list"></ul>
+
+  <div class="publish">
+    <strong>Ready to publish?</strong>
+    <p id="dirtyMsg">No changes yet.</p>
+    <button class="btn" type="button" id="download">Download articles.js</button>
+  </div>
+</div>
+
+<script src="articles.js"></script>
+<script>
+  var SECTIONS = { news: 'News', features: 'Features', literary: 'Literary', sports: 'Sports' };
+  var articles = (window.ARTICLES || []).slice();
+  var editingId = null, dirty = false;
+  var $ = function (i) { return document.getElementById(i); };
+
+  function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function slug(t, d) { return (t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'article') + '-' + d; }
+  function setDirty() { dirty = true; $('dirtyMsg').textContent = 'You have changes that are not published yet. Download the file and upload it to your website.'; }
+  function resetForm() { $('f').reset(); $('date').value = today(); editingId = null; $('formTitle').textContent = 'Add an article'; $('saveBtn').textContent = 'Save article'; $('cancel').hidden = true; $('imgHint').textContent = 'Upload this same photo into the images folder.'; }
+
+  function renderList() {
+    var ul = $('list'); ul.textContent = '';
+    if (!articles.length) { var e = document.createElement('li'); e.textContent = 'No articles yet.'; ul.appendChild(e); return; }
+    articles.slice().sort(function (a, b) { return b.date.localeCompare(a.date); }).forEach(function (a) {
+      var li = document.createElement('li'), info = document.createElement('div');
+      var t = document.createElement('div'); t.className = 't'; t.textContent = a.title;
+      var m = document.createElement('div'); m.className = 'm'; m.textContent = SECTIONS[a.section] + ' | ' + a.author + ' | ' + a.date;
+      info.appendChild(t); info.appendChild(m);
+      var box = document.createElement('div'); box.className = 'actions';
+      var ed = document.createElement('button'); ed.className = 'btn ghost'; ed.type = 'button'; ed.textContent = 'Edit';
+      ed.onclick = function () { edit(a.id); };
+      var del = document.createElement('button'); del.className = 'btn ghost'; del.type = 'button'; del.textContent = 'Delete';
+      del.onclick = function () { if (confirm('Delete "' + a.title + '"?')) { articles = articles.filter(function (x) { return x.id !== a.id; }); if (editingId === a.id) resetForm(); setDirty(); renderList(); } };
+      box.appendChild(ed); box.appendChild(del); li.appendChild(info); li.appendChild(box); ul.appendChild(li);
+    });
+  }
+
+  function edit(aid) {
+    var a = articles.find(function (x) { return x.id === aid; }); if (!a) return;
+    editingId = aid;
+    $('title').value = a.title; $('section').value = a.section; $('author').value = a.author; $('date').value = a.date;
+    $('summary').value = a.summary; $('body').value = a.body; $('image').value = '';
+    $('imgHint').textContent = a.image ? 'Current photo: ' + a.image + '. Choose a file only to replace it.' : 'No photo yet.';
+    $('formTitle').textContent = 'Edit article'; $('saveBtn').textContent = 'Update article'; $('cancel').hidden = false;
+    $('status').textContent = ''; window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  $('cancel').onclick = resetForm;
+  $('f').onsubmit = function (e) {
+    e.preventDefault();
+    var old = editingId && articles.find(function (x) { return x.id === editingId; });
+    var body = $('body').value.trim();
+    var file = $('image').files[0];
+    var a = {
+      id: old ? old.id : slug($('title').value.trim(), $('date').value),
+      title: $('title').value.trim(), section: $('section').value, author: $('author').value.trim(), date: $('date').value,
+      summary: $('summary').value.trim() || (body.length > 160 ? body.slice(0, 160).replace(/\s+\S*$/, '') + '...' : body),
+      image: file ? 'images/' + file.name : (old ? old.image : ''),
+      body: body
+    };
+    if (!old && articles.some(function (x) { return x.id === a.id; })) a.id += '-' + Date.now().toString(36);
+    articles = old ? articles.map(function (x) { return x.id === old.id ? a : x; }) : articles.concat(a);
+    var msg = old ? 'Updated.' : 'Saved.';
+    if (file) msg += ' Remember to upload "' + file.name + '" into the images folder.';
+    setDirty(); renderList(); resetForm(); $('status').textContent = msg;
+  };
+
+  $('download').onclick = function () {
+    var text = '// This file holds every article. Do not edit by hand: use admin.html, then replace this file on your hosting.\nwindow.ARTICLES = ' + JSON.stringify(articles, null, 2) + ';\n';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/javascript' })); a.download = 'articles.js';
+    document.body.appendChild(a); a.click(); a.remove();
+    dirty = false; $('dirtyMsg').textContent = 'Downloaded. Now upload articles.js to your website, replacing the old one.';
+  };
+  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  resetForm(); renderList();
+  if (typeof window.ARTICLES === 'undefined') $('status').textContent = 'articles.js was not found next to this page. Put it in the same folder first, or your existing articles will be lost.';
+</script>
+</body>
+</html>
